@@ -1,4 +1,4 @@
-const CACHE = 'vino-v1794584514';
+const CACHE = 'vino-v1796141918';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
