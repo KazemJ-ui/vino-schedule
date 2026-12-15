@@ -24,6 +24,7 @@
   --zct-bg:#E8F5EC;--zct-txt:#1B5E2E;--zct-badge:#2E7D45;
   --zka-bg:#F5EDE2;--zka-txt:#5A3210;--zka-badge:#8B4E18;
   --zor-bg:#FFF0E0;--zor-txt:#7A3D00;--zor-badge:#C06010;
+  --zcx-bg:#E4F3F2;--zcx-txt:#0F4A47;--zcx-badge:#1F7F7A;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{touch-action:manipulation}
@@ -107,6 +108,7 @@ header{background:var(--wine-dark);padding:12px 16px;position:sticky;top:0;z-ind
 .zct{background:var(--zct-bg)}.zct .zone-name{background:var(--zct-badge)}.zct .person-avatar{background:var(--zct-badge)}.zct .time-badge{background:rgba(46,125,69,0.15);color:var(--zct-txt)}
 .zka{background:var(--zka-bg)}.zka .zone-name{background:var(--zka-badge)}.zka .person-avatar{background:var(--zka-badge)}.zka .time-badge{background:rgba(139,78,24,0.15);color:var(--zka-txt)}
 .zor{background:var(--zor-bg)}.zor .zone-name{background:var(--zor-badge)}.zor .person-avatar{background:var(--zor-badge)}.zor .time-badge{background:rgba(192,96,16,0.15);color:var(--zor-txt)}
+.zcx{background:var(--zcx-bg)}.zcx .zone-name{background:var(--zcx-badge)}.zcx .person-avatar{background:var(--zcx-badge)}.zcx .time-badge{background:rgba(31,127,122,0.15);color:var(--zcx-txt)}
 .person-row.is-me{background:rgba(201,150,58,0.18)!important;border:2px solid var(--gold)}
 .person-row.is-me .person-name{color:var(--gold)!important;font-weight:800}
 .person-row.is-me .person-avatar{background:var(--gold)!important;color:var(--wine-dark)!important}
@@ -199,7 +201,7 @@ body.dark .tab.active .tab-num{color:var(--gold)}body.dark .tab.active .tab-day{
 body.dark .tab.active{border-bottom-color:var(--gold)}
 body.dark .tab.today.active::after{background:var(--gold)}
 body.dark .z16{background:#1A2235}body.dark .zct{background:#162210}
-body.dark .zka{background:#221508}body.dark .zor{background:#221408}
+body.dark .zka{background:#221508}body.dark .zor{background:#221408}body.dark .zcx{background:#10221F}
 body.dark .person-row{background:rgba(255,255,255,0.07)}
 body.dark .person-name{color:#eee}body.dark .person-time-label{color:#555}
 body.dark .zone-pcount{color:#555}
@@ -207,6 +209,7 @@ body.dark .z16 .time-badge{background:rgba(100,140,220,0.25);color:#9BB5F0}
 body.dark .zct .time-badge{background:rgba(80,180,100,0.25);color:#85D99A}
 body.dark .zka .time-badge{background:rgba(180,120,60,0.25);color:#E0A96D}
 body.dark .zor .time-badge{background:rgba(220,130,60,0.25);color:#F0B07A}
+body.dark .zcx .time-badge{background:rgba(70,180,170,0.25);color:#86D9D0}
 body.dark .swap-request-card{background:rgba(201,150,58,0.07)}
 body.dark .modal-box{background:#2A1020}
 body.dark .modal-title{color:var(--gold)}
@@ -872,6 +875,7 @@ if(WINTER){
   <div class="leg"><div class="leg-dot" style="background:#2E7D45"></div>Центр</div>
   <div class="leg"><div class="leg-dot" style="background:#8B4E18"></div>Кальянка</div>
   <div class="leg"><div class="leg-dot" style="background:#C06010"></div>Оранжевые</div>
+  <div class="leg"><div class="leg-dot" style="background:#1F7F7A"></div>Центр + 1–16</div>
   <div class="leg"><div class="leg-dot" style="background:#7B3FA0"></div>Хостес</div>
 </div>
 <div class="tabs-wrap"><div class="tabs" id="tabs"></div></div>
@@ -1051,7 +1055,8 @@ const zonesDef=[
   {key:"1-16",label:"1–16",icon:"🪑",cls:"z16"},
   {key:"Центр",label:"Центр",icon:"⭐",cls:"zct"},
   {key:"Кальянка",label:"Кальянка",icon:"💨",cls:"zka"},
-  {key:"Оранжевые",label:"Оранжевые",icon:"🍊",cls:"zor"}
+  {key:"Оранжевые",label:"Оранжевые",icon:"🍊",cls:"zor"},
+  {key:"Центр + 1-16",label:"Центр + 1–16",icon:"🔀",cls:"zcx"}
 ];
 const weekends=["Сб","Вс"];
 const allStaff=["Казем Яра","Шакиров Темур","Сурен","Г. Карина","Карина","Вероника","Сперанская Виктория","Казем Евгений","Бабкина Олеся","Азиза","Александр","Алена","Калиста","София","Игорь","Алексей Щ","Ева","Серикова Татьяна","Алиса","Алеся","Альбина","Татьяна","Фериде","Адина"];
@@ -2500,7 +2505,7 @@ async function publishSchedule(){
   if(!Array.isArray(periodRows)||periodRows.length===0){showToast('❌ Нет периода');return;}
   const period=periodRows[0].period;
 
-  const ZONES=['1-16','Центр','Кальянка','Оранжевые'];
+  const ZONES=['1-16','Центр','Кальянка','Оранжевые','Центр + 1-16'];
 
   // Загружаем ответы и историю зон параллельно
   const [rows, zoneHist] = await Promise.all([
@@ -2559,7 +2564,7 @@ async function publishSchedule(){
     // 4  → 1-1-1-1
     // 5  → 2-1-1-1 (двое на 1-16)
     // 6  → 2-1-1-2 (двое на 1-16 и двое на Оранжевые)
-    // 7  → 2-2-1-2 (двое на 1-16, двое на Центр, двое на Оранжевые)
+    // 7  → 2-1-1-2 + 1 на «Центр + 1-16»
     // 8+ → 2-2-2-2 и extra по кругу
     let slots={};
     if(count<=3){
@@ -2572,7 +2577,7 @@ async function publishSchedule(){
     } else if(count===6){
       slots={'1-16':2,'Центр':1,'Кальянка':1,'Оранжевые':2};
     } else if(count===7){
-      slots={'1-16':2,'Центр':2,'Кальянка':1,'Оранжевые':2};
+      slots={'1-16':2,'Центр':1,'Кальянка':1,'Оранжевые':2,'Центр + 1-16':1};
     } else {
       slots={'1-16':2,'Центр':2,'Кальянка':2,'Оранжевые':2};
       let extra=count-8;
@@ -2919,9 +2924,9 @@ async function openMgrEditView(){
   }
 
   const DAY_NAMES=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-  const ZONES=['1-16','Центр','Кальянка','Оранжевые'];
+  const ZONES=['1-16','Центр','Кальянка','Оранжевые','Центр + 1-16'];
   const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
-  const ZONE_COLORS={'1-16':'#E6F1FB|#0C447C','Центр':'#EAF3DE|#27500A','Кальянка':'#FAEEDA|#633806','Оранжевые':'#FAECE7|#712B13'};
+  const ZONE_COLORS={'1-16':'#E6F1FB|#0C447C','Центр':'#EAF3DE|#27500A','Кальянка':'#FAEEDA|#633806','Оранжевые':'#FAECE7|#712B13','Центр + 1-16':'#E1F4F2|#0F4A47'};
 
   // Группируем по дням
   const byDay={};
@@ -3038,7 +3043,7 @@ async function addEditRow(day, zone){
   if(Array.isArray(result)&&result.length>0){
     const r=result[0];
     const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
-    const ZONE_COLORS={'1-16':'#E6F1FB|#0C447C','Центр':'#EAF3DE|#27500A','Кальянка':'#FAEEDA|#633806','Оранжевые':'#FAECE7|#712B13'};
+    const ZONE_COLORS={'1-16':'#E6F1FB|#0C447C','Центр':'#EAF3DE|#27500A','Кальянка':'#FAEEDA|#633806','Оранжевые':'#FAECE7|#712B13','Центр + 1-16':'#E1F4F2|#0F4A47'};
     const zoneId='edit-zone-'+day+'-'+zone.replace(/\s/g,'-');
     const container=document.getElementById(zoneId);
     if(container){
