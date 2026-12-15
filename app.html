@@ -513,6 +513,51 @@ input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
 
+/* ── МОИ СМЕНЫ ── */
+.myshifts-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12px;font-weight:800;font-family:'Nunito',sans-serif;padding:6px 12px;border-radius:20px;cursor:pointer}
+.myshifts-btn:active{transform:scale(0.96)}
+.period-tag{cursor:pointer}
+.ms-overlay{position:fixed;inset:0;background:rgba(10,2,6,0.6);z-index:600;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.ms-overlay.open{opacity:1;pointer-events:auto}
+.ms-sheet{background:var(--cream);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:10px 18px calc(26px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.9,.3,1);max-height:90vh;overflow-y:auto}
+.ms-overlay.open .ms-sheet{transform:none}
+.ms-grip{width:40px;height:5px;border-radius:3px;background:rgba(0,0,0,0.15);margin:0 auto 14px}
+.ms-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.ms-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--wine);line-height:1}
+.ms-sub{font-size:12px;color:#999;font-weight:700;margin-top:5px}
+.ms-count{text-align:right;line-height:1}
+.ms-count b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--wine)}
+.ms-count span{font-size:10px;color:#999;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.ms-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.ms-wd div{text-align:center;font-size:10px;font-weight:800;color:#aaa;letter-spacing:1px}
+.ms-wd div.we{color:#C07060}
+.ms-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.ms-cell{aspect-ratio:1/1.18;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(0,0,0,0.04);cursor:pointer;position:relative;transition:transform .15s;animation:msPop .35s both;animation-delay:calc(var(--i)*22ms)}
+.ms-cell:active{transform:scale(0.93)}
+.ms-cell .n{font-size:16px;font-weight:900;color:#c8c0c0;line-height:1}
+.ms-cell.work{color:#fff;box-shadow:0 3px 10px rgba(0,0,0,0.15)}
+.ms-cell.work .n{color:#fff}
+.ms-cell .z{font-size:8.5px;font-weight:800;line-height:1.05;text-align:center;opacity:.92;padding:0 2px}
+.ms-cell .t{font-size:9px;font-weight:800;opacity:.8}
+.ms-cell.today::after{content:'';position:absolute;inset:-3px;border-radius:14px;border:2px solid var(--gold)}
+.ms-cell.past{filter:saturate(.3) brightness(.8)}
+body.dark .ms-cell.past{filter:saturate(.3) brightness(.6)}
+.ms-cell.empty{background:none;cursor:default;animation:none}
+@keyframes msPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.ms-next{margin-top:16px;background:var(--wine);color:#fff;border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:12px}
+.ms-next .ic{font-size:24px}
+.ms-next .l{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+.ms-next .v{font-size:15px;font-weight:800;margin-top:2px}
+.ms-next .v span{color:var(--gold)}
+.ms-empty-msg{text-align:center;color:#999;font-weight:700;padding:30px 10px}
+.ms-hint{text-align:center;font-size:11px;color:#aaa;font-weight:700;margin-top:12px}
+body.dark .ms-sheet{background:#1E0C14}
+body.dark .ms-grip{background:rgba(255,255,255,0.15)}
+body.dark .ms-title,body.dark .ms-count b{color:var(--gold)}
+body.dark .ms-cell{background:rgba(255,255,255,0.05)}
+body.dark .ms-cell .n{color:#5a4a50}
+body.dark .ms-cell.work .n{color:#fff}
+body.dark .ms-next{background:rgba(201,150,58,0.12);border:1px solid rgba(201,150,58,0.25)}
 /* Toast notifications */
 @keyframes toastIn{from{opacity:0;transform:translateY(80px) scale(0.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes toastOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(20px) scale(0.95)}}
@@ -737,7 +782,7 @@ if(WINTER){
   </div>
   <div class="header-row2">
     <div class="logo-sub">Зональный график</div>
-    <div class="period-tag" id="periodTag">Май · 1–15</div>
+    <div class="period-tag" id="periodTag" onclick="openMyShifts()">Май · 1–15</div>
   </div>
 </header>
 
@@ -957,10 +1002,10 @@ if(WINTER){
 
     <div class="mgr-section-title">Редактирование графика</div>
     <button class="mgr-btn" onclick="openMgrEditView()">✏️ Редактировать опубликованный график</button>
-    <div class="mgr-section-title">Ожидают одобрения</div>
-    <div id="mgrPending"><div class="mgr-empty">⏳ Загрузка...</div></div>
-    <div class="mgr-section-title">История обменов</div>
-    <div id="mgrHistory"><div class="mgr-empty">⏳ Загрузка...</div></div>
+    <div class="mgr-section-title" style="display:none">Ожидают одобрения</div>
+    <div id="mgrPending" style="display:none"><div class="mgr-empty">⏳ Загрузка...</div></div>
+    <div class="mgr-section-title" style="display:none">История обменов</div>
+    <div id="mgrHistory" style="display:none"><div class="mgr-empty">⏳ Загрузка...</div></div>
     <div class="mgr-section-title">Пароли сотрудников</div>
     <div id="mgrPasswords"><div class="mgr-empty">⏳ Загрузка...</div></div>
     </div><!-- /mgrMainSection -->
@@ -2011,7 +2056,9 @@ function updateSwapDots(){
   });
 }
 
+const SWAPS_ENABLED=false; // обмен сменами выключен — поставить true, чтобы вернуть
 function buildSwapSection(d){
+  if(!SWAPS_ENABLED) return '';
   const reqs=swapRequests[d]||[];
   const myReq=myName?reqs.find(r=>r.from_name===myName):null;
   const isMyDay=myName&&isWorkingDay(myName,d);
@@ -2168,7 +2215,8 @@ function buildPanel(d){
         ${info.bartender&&info.bartender!=='не назначен'?`<span class="chip bartender-chip" style="border-radius:10px;width:100%;justify-content:flex-start">🍹 ${info.bartender}</span>`:`<span style="font-size:11px;color:rgba(255,255,255,0.25)">—</span>`}
       </div>
     </div>
-    <div style="text-align:right;margin-top:4px">
+    <div style="display:flex;align-items:center;margin-top:10px">
+      ${myName?`<button class="myshifts-btn" onclick="openMyShifts()">📅 Мои смены</button>`:''}
       <button class="change-name-btn" onclick="showNameScreen()">сменить имя</button>
     </div>
   </div>
@@ -2420,6 +2468,110 @@ function switchDay(d,dir){
   document.querySelector(`.tab[data-day="${d}"]`).scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
   currentDay=d;
 }
+
+// ── МОИ СМЕНЫ ──
+const MS_ZONE={
+  '1-16':{c:'#2C4E9A',l:'1–16',f:'1–16'},
+  'Центр':{c:'#2E7D45',l:'Центр',f:'Центр'},
+  'Кальянка':{c:'#8B4E18',l:'Кальян',f:'Кальянка'},
+  'Оранжевые':{c:'#C06010',l:'Оранж',f:'Оранжевые'},
+  'Центр + 1-16':{c:'#1F7F7A',l:'Ц + 1–16',f:'Центр + 1–16'}
+};
+function myShiftOn(d){
+  if(!myName) return null;
+  const info=schedule[d]||{};
+  if(info.manager===myName) return {c:'#B0812E',l:'Менедж',f:'Менеджер',t:''};
+  if(info.hostess===myName) return {c:'#7B3FA0',l:'Хостес',f:'Хостес',t:''};
+  for(const zone of Object.keys(liveSchedule[d]||{})){
+    const e=(liveSchedule[d][zone]||[]).find(x=>x&&x.split('|')[0]===myName);
+    if(e){const z=MS_ZONE[zone]||{c:'#6B1A30',l:zone,f:zone};return {c:z.c,l:z.l,f:z.f,t:e.split('|')[1]||''};}
+  }
+  return null;
+}
+// Сегодняшнее число, если сегодня внутри опубликованного периода; 0 — период уже прошёл; null — ещё не начался/неизвестно
+function _todayInSchedule(){
+  const STEMS=['январ','феврал','март','апрел','ма','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+  const txt=(document.getElementById('periodTag')?.textContent||'').toLowerCase();
+  const m=STEMS.findIndex((st,i)=>i!==4&&txt.includes(st));
+  const mi=m>=0?m:(/ма[йя]/.test(txt)?4:-1);
+  if(mi<0) return null;
+  const now=new Date();
+  if(mi===now.getMonth()) return now.getDate();
+  return ((now.getMonth()-mi+12)%12)<6?999:null; // период в прошлом → всё прошло
+}
+function buildMyShifts(){
+  const period=document.getElementById('periodTag')?.textContent||'';
+  const days=Object.keys(schedule).map(Number).sort((a,b)=>a-b);
+  if(!myName){
+    return `<div class="ms-grip"></div><div class="ms-empty-msg">Сначала выбери своё имя 👤</div>`;
+  }
+  if(!days.length){
+    return `<div class="ms-grip"></div><div class="ms-empty-msg">График ещё не опубликован</div>`;
+  }
+  const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const today=_todayInSchedule();
+  const first=days[0],last=days[days.length-1];
+  const offset=Math.max(0,WD.indexOf(schedule[first]?.name));
+  let cells='',count=0,i=0,next=null;
+  for(let k=0;k<offset;k++) cells+='<div class="ms-cell empty"></div>';
+  for(let d=first;d<=last;d++){
+    const s=schedule[d]?myShiftOn(d):null;
+    const past=today!==null&&d<today;
+    if(s){count++; if(!next&&today!==null&&d>=today) next={d,s};}
+    const cls='ms-cell'+(s?' work':'')+(d===today?' today':'')+(past?' past':'');
+    const style=`--i:${i++}`+(s?`;background:${s.c}`:'');
+    cells+=`<div class="${cls}" style="${style}" ${schedule[d]?`onclick="closeMyShifts();switchDay(${d},${d}>currentDay?'right':'left')"`:''}>
+      <div class="n">${d}</div>${s?`<div class="z">${s.l}</div>${s.t?`<div class="t">${s.t}</div>`:''}`:''}</div>`;
+  }
+  if(today===null){const fd=days.find(d=>myShiftOn(d));if(fd)next={d:fd,s:myShiftOn(fd)};}
+  const word=n=>{const a=n%10,b=n%100;return (a===1&&b!==11)?'смена':(a>=2&&a<=4&&(b<12||b>14))?'смены':'смен';};
+  const nextHtml=next?`<div class="ms-next"><div class="ic">${next.d===today?'🔥':'⏭️'}</div><div>
+      <div class="l">${next.d===today?'Сегодня ты работаешь':'Следующая смена'}</div>
+      <div class="v">${next.d===today?'':`${next.d}, ${schedule[next.d].name.toLowerCase()} · `}<span>${next.s.f}</span>${next.s.t?` · с ${next.s.t}`:''}</div>
+    </div></div>`
+    :`<div class="ms-next"><div class="ic">🌴</div><div><div class="l">Смен больше нет</div><div class="v">Отдыхай до следующего графика</div></div></div>`;
+  return `<div class="ms-grip"></div>
+    <div class="ms-head">
+      <div><div class="ms-title">Мои смены</div><div class="ms-sub">${myName} · ${period}</div></div>
+      <div class="ms-count"><b>${count}</b><span>${word(count)}</span></div>
+    </div>
+    <div class="ms-wd">${WD.map((w,k)=>`<div class="${k>=5?'we':''}">${w}</div>`).join('')}</div>
+    <div class="ms-grid">${cells}</div>
+    ${nextHtml}
+    <div class="ms-hint">Нажми на день, чтобы открыть его график</div>`;
+}
+let _msSwipeBound=false;
+function openMyShifts(){
+  const sh=document.getElementById('msSheet');
+  sh.innerHTML=buildMyShifts();
+  if(!_msSwipeBound){
+    // свайп вниз закрывает
+    _msSwipeBound=true;let y0=null;
+    sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null;},{passive:true});
+    sh.addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)closeMyShifts();y0=null;},{passive:true});
+  }
+  document.getElementById('msOverlay').classList.add('open');
+}
+function closeMyShifts(){document.getElementById('msOverlay').classList.remove('open');}
+
+// ── СВАЙП МЕЖДУ ДНЯМИ ──
+(function(){
+  let x0=null,y0=null,t0=0;
+  contentEl.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){x0=null;return;}
+    if(e.target.closest('input,select,textarea,button,.tabs')){x0=null;return;}
+    x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();
+  },{passive:true});
+  contentEl.addEventListener('touchend',e=>{
+    if(x0===null||currentDay===null) return;
+    const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>700) return;
+    const days=Object.keys(schedule).map(Number).sort((a,b)=>a-b);
+    const i=days.indexOf(currentDay);
+    const target=dx<0?days[i+1]:days[i-1];
+    if(target!==undefined) switchDay(target,dx<0?'right':'left');
+  },{passive:true});
+})();
 
 // ── THEME ──
 function toggleTheme(){
@@ -3677,5 +3829,8 @@ async function downloadSchedulePDF(){
 
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div class="ms-overlay" id="msOverlay" onclick="if(event.target===this)closeMyShifts()">
+  <div class="ms-sheet" id="msSheet"></div>
+</div>
 </body>
 </html>
